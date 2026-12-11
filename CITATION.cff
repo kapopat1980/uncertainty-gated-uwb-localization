@@ -11,8 +11,8 @@ authors:
     orcid: "https://orcid.org/0000-0001-8804-7337"
 year: 2026
 license: MIT
-repository-code: "REPLACE_WITH_GITHUB_URL"
+repository-code: "https://github.com/kapopat1980/uncertainty-gated-uwb-localization"
 identifiers:
   - type: doi
-    value: "REPLACE_WITH_ZENODO_DOI"
+    value: "10.5281/zenodo.25094040"
     description: "Zenodo archive DOI"

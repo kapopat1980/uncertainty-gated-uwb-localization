@@ -6,7 +6,7 @@
 4. In GitHub, create a release/tag such as `v1.0.0`.
 5. Connect the GitHub repository to Zenodo and archive the release.
 6. Copy the final GitHub URL and Zenodo DOI.
-7. Replace `REPLACE_WITH_GITHUB_URL` and `REPLACE_WITH_ZENODO_DOI` in `CITATION.cff` (or send both links back to ChatGPT for the final update).
+7. GitHub URL and Zenodo DOI metadata have been populated in `CITATION.cff`.
 8. Use the Zenodo DOI in the manuscript Code Availability statement once the record is public.
 
 Before publishing, both authors should confirm that the MIT license and public release of the included code/results are acceptable.

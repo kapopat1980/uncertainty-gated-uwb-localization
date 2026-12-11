@@ -55,3 +55,9 @@ Please cite the journal article when available. Until publication, use `CITATION
 ## License
 
 Code is released under the MIT License. Dataset files are not covered by this license; follow the original dataset licenses/terms.
+
+## Archival identifiers
+
+- GitHub: https://github.com/kapopat1980/uncertainty-gated-uwb-localization
+- Zenodo concept DOI (cite this for the evolving repository): https://doi.org/10.5281/zenodo.25094040
+- Zenodo v1.0 DOI: https://doi.org/10.5281/zenodo.25094041
