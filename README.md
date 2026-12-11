@@ -2,7 +2,7 @@
 
 Reproducibility repository for:
 
-**When Is Another Anchor Worth Waiting For? Cross-Geometry Evidence and Uncertainty-Gated Multi-Anchor UWB Acquisition for Mobile Spatial Computing**
+**Uncertainty-Gated Adaptive Multi-Anchor UWB Localization for Latency-Critical Mobile Systems**
 
 **Authors:** Kalpesh Popat and Divyakant Meva  
 Faculty of Computer Applications, Marwadi University, Rajkot, Gujarat, India.

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or processed results, please cite the associated article."
-title: "Uncertainty-Gated Multi-Anchor UWB Acquisition: Code and Processed Results"
+title: "Uncertainty-Gated Adaptive Multi-Anchor UWB Localization: Code and Processed Results"
 type: software
 authors:
   - family-names: Popat
