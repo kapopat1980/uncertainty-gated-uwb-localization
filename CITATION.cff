@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software or processed results, please cite the associated article."
+title: "Uncertainty-Gated Multi-Anchor UWB Acquisition: Code and Processed Results"
+type: software
+authors:
+  - family-names: Popat
+    given-names: Kalpesh
+    orcid: "https://orcid.org/0000-0002-3818-3717"
+  - family-names: Meva
+    given-names: Divyakant
+    orcid: "https://orcid.org/0000-0001-8804-7337"
+year: 2026
+license: MIT
+repository-code: "REPLACE_WITH_GITHUB_URL"
+identifiers:
+  - type: doi
+    value: "REPLACE_WITH_ZENODO_DOI"
+    description: "Zenodo archive DOI"
