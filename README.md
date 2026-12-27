@@ -1,63 +1,34 @@
-# Uncertainty-Gated Multi-Anchor UWB Acquisition
+# Uncertainty-Gated Adaptive Multi-Anchor UWB Localization for Latency-Critical Mobile Systems
 
-Reproducibility repository for:
+**Journal:** Wireless Networks (Springer Nature)
 
-**Uncertainty-Gated Adaptive Multi-Anchor UWB Localization for Latency-Critical Mobile Systems**
+**Online Resource 1 (ESM_1.zip):** Reproducibility package containing derived localisation errors, gate diagnostics, simulation outputs and analysis scripts.
 
-**Authors:** Kalpesh Popat and Divyakant Meva  
-Faculty of Computer Applications, Marwadi University, Rajkot, Gujarat, India.
+Kalpesh Popat and Divyakant Meva, Faculty of Computer Applications, Marwadi University, Rajkot, Gujarat, India. Corresponding author: Kalpesh Popat (kapopat@gmail.com).
 
-## What this repository contains
+This revised reproducibility package accompanies the corrected manuscript. It contains **derived per-window localisation errors**, not the original UTIL radio dataset. It permits recalculation of the reported physical-replay summary statistics and plots, execution of the new temporal gate holdout analysis, and execution of a controlled 2D simulation, and paired bootstrap uncertainty analyses. It does not reproduce the original raw-radio positioning pipeline end-to-end or measure actual device latency. The package is not the complete hardware implementation of Algorithm 1.
 
-- `src/display_time_policy.py` - estimator-agnostic display-time acquisition policy with uncertainty-constrained stopping.
-- `experiments/run_simulation.py` - lightweight synthetic latency/policy stress test.
-- `results/` - processed aggregate tables from the submitted UTIL evaluation and held-out uncertainty-gate experiment.
-- `figures/` - publication figures generated from the processed results.
-- `data/README.md` - exact UTIL subset used and data-acquisition instructions.
-- `docs/` - reproducibility notes and reference audit.
+## Installation and reproduction
 
-## Scientific scope
-
-The physical-data evidence in the paper is a **replay evaluation** on UTIL. It demonstrates localization/geometry/reliability effects, not measured radio-energy or end-to-end mobile-AR latency savings. The paper explicitly reports that a universal uncertainty threshold calibrated on one geometry does not safely transfer to every geometry. Active UWB-VIO hardware validation is future work.
-
-## Installation
+From the extracted repository root, create a virtual environment and run:
 
 ```bash
-python -m venv .venv
-# Linux/macOS: source .venv/bin/activate
-# Windows: .venv\\Scripts\\activate
 pip install -r requirements.txt
+python experiments/recompute_tables.py
+python experiments/plot_window_coverage.py
+python experiments/gate_holdout.py
+python experiments/sim_revised.py
+python experiments/bootstrap_uncertainty.py
 ```
 
-## Quick check
+- `recompute_tables.py` recalculates pooled/cross-geometry RMSE, percentiles, window-level Wilcoxon tests and the frozen gate statistics from the derived rows. It redraws the four empirical CDF/RMSE graphs as PNG (600 dpi) and vector PDF. Figure 1 is reproduced by plot_window_coverage.py, which counts the actual evaluated raw-derived rows once per window. Plots show pooled CDFs up to 1.8 m and 4.0 m; full tail percentiles remain in the tables.
+- `gate_holdout.py` trains thresholds on the chronological calibration prefix of each geometry/mode/trajectory, leaves a buffer, then evaluates the suffix; threshold selection uses calibration labels; the saved diagnostics and earlier per-file sign/reliability preprocessing may use full-file information. This is a retrospective temporal holdout, not an unseen-geometry evaluation.
+- `sim_revised.py` runs 400 matched independent 2D epochs per range delay per policy (5, 15, 30 ms; 3,600 rows). Seed 20261219. Utilities rounded to 12 decimal places for stable numerical ties; the lowest anchor ID is used for ties. Python 3.12.16 and the pinned dependency versions were tested. The former synthetic summary is not relied on in the revised paper because the original detailed synthetic output could not be recovered. The new simulation models delay and robust EKF updates, not a deployed mobile AR device.
+- `bootstrap_uncertainty.py` runs a geometry-stratified cluster bootstrap on the physical trials (12 trial clusters per mode, 10,000 replicates) and matched-epoch bootstrap on the simulation (400 epochs per delay, 10,000 replicates). The CSVs provide descriptive percentile intervals; the limited trial count and single dataset are not external validation.
 
-```bash
-python experiments/run_simulation.py
-```
+## Evidence boundaries
 
-## Reproducing the paper
+The original 4,599-window physical replay and 757-window gate experiment (294 from calibration geometry C1, 463 from other geometries) are preserved as derived error records and aggregate CSVs. The new local-gate holdout contains 374 evaluation windows and 295 calibration windows (88 excluded buffer windows). Four of eight geometry/mode groups meet both 5% error tolerances. The remaining groups demonstrate why calibration is not a safety guarantee. The exact original solver/preprocessing scripts are not archived in this package; ground-truth-based sign choice and offline reliability estimates limit prospective interpretation. The full proposed active UWB–VIO scheduler and hardware fallback remain future work.
 
-1. Obtain the official UTIL dataset; see `data/README.md`.
-2. Inspect the preserved processed outputs in `results/`.
-3. Use `src/display_time_policy.py` to reproduce/extend the uncertainty-gated acquisition policy.
-4. The manuscript's physical-data claims should be checked against the aggregate CSVs in `results/`.
+The original UTIL dataset is not redistributed; obtain it from https://utiasdsl.github.io/util-uwb-dataset/ (Zhao et al., DOI https://doi.org/10.1177/02783649241230640). Raw-like CSVs here contain only the derived error/diagnostic rows; absolute reference and estimated positions are excluded.
 
-The original UTIL data are intentionally not included in GitHub/Zenodo.
-
-## Key reported pooled results
-
-Robust all-measurement localization is the accuracy reference in the submitted study. Pooled RMSE is approximately 0.405 m for TDoA2 and 0.643 m for TDoA3. Compact fixed-four policies can increase tail error. The held-out gate test shows that thresholds calibrated on Constellation 1 do not safely transfer to all geometries.
-
-## Citation
-
-Please cite the journal article when available. Until publication, use `CITATION.cff` and replace the repository/Zenodo placeholders after creating the public records.
-
-## License
-
-Code is released under the MIT License. Dataset files are not covered by this license; follow the original dataset licenses/terms.
-
-## Archival identifiers
-
-- GitHub: https://github.com/kapopat1980/uncertainty-gated-uwb-localization
-- Zenodo concept DOI (cite this for the evolving repository): https://doi.org/10.5281/zenodo.25094040
-- Zenodo v1.0 DOI: https://doi.org/10.5281/zenodo.25094041

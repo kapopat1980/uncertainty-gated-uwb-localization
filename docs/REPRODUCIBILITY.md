@@ -1,15 +1,7 @@
-# Reproducibility notes
+# Reproduction and limitations
 
-## Evidence labels
+Install the pinned requirements (tested Python 3.12.16). Run in order: recompute_tables.py, plot_window_coverage.py, gate_holdout.py, sim_revised.py, bootstrap_uncertainty.py.
 
-- **Physical measurements:** UTIL replay evaluation across four surveyed anchor constellations.
-- **Synthetic:** latency stress tests used to test the display-time premise.
-- **Not measured:** active radio latency/energy savings and end-to-end smartphone/headset rendering latency.
+All physical table metrics and derived window errors are unchanged. The revised synthetic results reflect the explicitly rounded utility tie-breaking rule. The bootstrap adds descriptive uncertainty intervals without treating repeated physical windows as independent. Figure 1 now shows the exact per-constellation evaluation-window distribution calculated from the derived errors; it does not depend on missing survey coordinates.
 
-## Important negative result
-
-A held-out uncertainty gate calibrated on Constellation 1 did not transfer safely to every geometry. In particular, the submitted manuscript reports a Constellation 2/TDoA2 case where measurement use was reduced while RMSE increased materially. This result motivates calibration-aware gating and robust fallback.
-
-## Dataset redistribution
-
-Do not commit the original UTIL dataset to this repository. Obtain it from the official source and follow its terms.
+Derived errors permit aggregate reproduction, not end-to-end raw-radio positioning. No measured mobile-AR latency or energy claims are supported. The original dataset is available through Zhao et al. (2024).
